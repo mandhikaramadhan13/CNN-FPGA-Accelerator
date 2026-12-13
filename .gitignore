@@ -1,0 +1,54 @@
+# ==========================================
+# INTEL QUARTUS GENERATED FILES
+# ==========================================
+
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+*.qws
+*.qws.bak
+*.rpt.bak
+
+# FPGA programming files are kept as Release assets,
+# not necessarily in the Git source tree.
+*.sof
+*.pof
+*.jic
+*.rbf
+
+# Keep source memory initialization files (.mif).
+# Do not ignore *.mif.
+
+# ==========================================
+# MODELSIM / QUESTA GENERATED FILES
+# ==========================================
+
+work/
+transcript
+vsim.wlf
+*.wlf
+*.vcd
+*.ghw
+
+# ==========================================
+# PYTHON GENERATED FILES
+# ==========================================
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ==========================================
+# TEMPORARY / OS FILES
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

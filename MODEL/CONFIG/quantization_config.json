@@ -1,0 +1,44 @@
+{
+    "model": "MNIST CNN",
+    "input_dimensions": [
+        1,
+        28,
+        28
+    ],
+    "architecture": {
+        "conv_filters": 4,
+        "kernel_size": [
+            3,
+            3
+        ],
+        "stride": 1,
+        "padding": 0,
+        "pooling": [
+            2,
+            2
+        ],
+        "flatten_size": 676,
+        "fc_outputs": 10
+    },
+    "hardware": {
+        "fpga": "DE10-Lite MAX 10",
+        "convolution_pe": 4,
+        "fc_mac": 1,
+        "buffering": "full_intermediate_buffer"
+    },
+    "quantization": {
+        "input_scale": 0.00392156862745098,
+        "conv_weight_scale": 0.010066498070955276,
+        "conv_bias_scale": 3.947646473534405e-05,
+        "activation_scale": 0.013246948719024659,
+        "fc_weight_scale": 0.006277270149439573,
+        "fc_bias_scale": 8.31546785775572e-05,
+        "requant_multiplier": 6399592,
+        "requant_shift": 31,
+        "input_format": "uint8",
+        "weight_format": "int8",
+        "bias_format": "int32",
+        "accumulator_format": "int32",
+        "feature_map_format": "uint8"
+    }
+}

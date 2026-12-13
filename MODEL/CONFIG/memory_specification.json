@@ -1,0 +1,65 @@
+{
+    "input_ram": {
+        "type": "RAM",
+        "width": 8,
+        "depth": 784,
+        "format": "unsigned",
+        "addressing": "row * 28 + column"
+    },
+    "conv_weight_rom": {
+        "type": "ROM",
+        "width": 32,
+        "depth": 9,
+        "format": "4 packed signed int8 weights",
+        "packing": {
+            "bits_7_0": "filter_0",
+            "bits_15_8": "filter_1",
+            "bits_23_16": "filter_2",
+            "bits_31_24": "filter_3"
+        },
+        "addressing": "kernel_row * 3 + kernel_column"
+    },
+    "conv_bias_rom": {
+        "type": "ROM",
+        "width": 32,
+        "depth": 4,
+        "format": "signed int32"
+    },
+    "conv_acc_buffer": {
+        "type": "RAM",
+        "banks": 4,
+        "width_per_bank": 32,
+        "depth_per_bank": 676,
+        "format": "signed int32",
+        "addressing": "row * 26 + column",
+        "bank_0_to_3": "filter_0_to_3"
+    },
+    "feature_map_ram": {
+        "type": "RAM",
+        "banks": 4,
+        "width_per_bank": 8,
+        "depth_per_bank": 169,
+        "format": "unsigned uint8",
+        "addressing": "row * 13 + column",
+        "flatten_order": "CHW"
+    },
+    "fc_weight_rom": {
+        "type": "ROM",
+        "width": 8,
+        "depth": 6760,
+        "format": "signed int8",
+        "addressing": "output_neuron * 676 + input_index"
+    },
+    "fc_bias_rom": {
+        "type": "ROM",
+        "width": 32,
+        "depth": 10,
+        "format": "signed int32",
+        "addressing": "output_neuron"
+    },
+    "numeric_representation": {
+        "signed_format": "two's complement",
+        "requantization": "integer multiplier and right shift",
+        "rounding": "add half LSB before right shift"
+    }
+}

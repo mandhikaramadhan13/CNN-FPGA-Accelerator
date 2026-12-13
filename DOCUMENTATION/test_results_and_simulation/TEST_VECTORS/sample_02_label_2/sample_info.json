@@ -1,0 +1,7 @@
+{
+    "sample_number": 2,
+    "dataset_index": 1,
+    "actual_label": 2,
+    "predicted_label": 2,
+    "prediction_correct": true
+}
